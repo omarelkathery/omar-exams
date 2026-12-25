@@ -4,326 +4,397 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>MR OMAR ELKATHERY | منصة الدراسات والتاريخ</title>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: 'Cairo', Tahoma, sans-serif;
-      color: #f5f1e9;
-      background:
-        radial-gradient(ellipse at 50% 20%, #24334a 0%, transparent 55%),
-        #101827;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
-
-    .page {
-      width: 100%;
-      max-width: 680px;
-      text-align: center;
-      padding: 48px 28px;
-      border: 1px solid rgba(214,173,99,.25);
-      border-radius: 24px;
-      background: rgba(28,41,59,.78);
-      box-shadow: 0 25px 70px rgba(0,0,0,.25);
-    }
-
-    .brand {
-      direction: ltr;
-      color: #dfbd7e;
-      font-family: Georgia, serif;
-      font-size: clamp(30px, 7vw, 48px);
-      font-weight: 400;
-      letter-spacing: 4px;
-      margin-bottom: 18px;
-    }
-
-    .brand-line {
-      width: 65px;
-      height: 1px;
-      background: #d6ad63;
-      margin: 18px auto;
-    }
-
-    h1 {
-      font-size: clamp(22px, 5vw, 30px);
-      font-weight: 600;
-      margin: 12px 0;
-    }
-
-    .english {
-      direction: ltr;
-      color: #d6ad63;
-      font-family: Georgia, serif;
-      font-size: 12px;
-      letter-spacing: 3px;
-      margin-top: 8px;
-    }
-
-    .description {
-      color: #bac5d3;
-      font-size: 15px;
-      line-height: 2;
-      margin: 22px auto;
-      max-width: 450px;
-    }
-
-    .subjects {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 25px 0;
-    }
-
-    .subject {
-      border: 1px solid rgba(214,173,99,.3);
-      color: #e4c58e;
-      border-radius: 30px;
-      padding: 7px 18px;
-      font-size: 13px;
-    }
-
-    .form-area {
-      margin: 32px auto 0;
-      max-width: 420px;
-      text-align: right;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 10px;
-      color: #e8d7b7;
-      font-size: 14px;
-    }
-
-    input {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #45546b;
-      border-radius: 12px;
-      background: #101827;
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      outline: none;
-    }
-
-    input:focus { border-color: #d6ad63; }
-
-    button {
-      width: 100%;
-      margin-top: 14px;
-      padding: 14px;
-      border: 0;
-      border-radius: 12px;
-      background: #d6ad63;
-      color: #101827;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    button:hover {
-      background: #e8c987;
-      transform: translateY(-2px);
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-      transform: none;
-    }
-
-    #message {
-      color: #e8c987;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-      margin-top: 15px;
-      min-height: 25px;
-    }
-
-    .exam-list {
-      margin-top: 25px;
-      text-align: right;
-    }
-
-    .exam-card {
-      background: #101827;
-      border: 1px solid rgba(214,173,99,.3);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 12px;
-    }
-
-    .exam-card h3 {
-      color: #e8c987;
-      margin: 0 0 8px;
-      font-size: 17px;
-    }
-
-    .exam-card p {
-      color: #bac5d3;
-      font-size: 13px;
-      line-height: 1.8;
-      margin: 5px 0;
-    }
-
-    footer {
-      color: #8491a4;
-      font-size: 11px;
-      margin-top: 35px;
-    }
-
-    @media (max-width: 480px) {
-      .page { padding: 38px 20px; }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#101827;color:#f4f0e6;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+    header{padding:28px 18px;text-align:center;background:#172338;border-bottom:1px solid #b99a5b}
+    header h1{margin:0;color:#d7bd83;font-size:25px;letter-spacing:1px}
+    header p{margin:5px 0 0;color:#c9c5bb}
+    main{width:min(900px,92%);margin:28px auto}
+    .card{background:#1a273b;border:1px solid #344158;border-radius:14px;padding:22px;margin-bottom:20px}
+    h2{color:#d7bd83;margin-top:0;font-size:21px}
+    label{display:block;margin:12px 0 5px;color:#e6ddc9}
+    input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #526078;background:#101827;color:#fff;font:inherit}
+    textarea{min-height:80px;resize:vertical}
+    button{border:0;border-radius:8px;padding:11px 18px;margin-top:14px;background:#b99a5b;color:#101827;font-weight:bold;font-size:15px;cursor:pointer}
+    button.secondary{background:#34445e;color:#fff}
+    button.danger{background:#8d4141;color:white}
+    button:disabled{opacity:.6;cursor:wait}
+    .muted{color:#b6bdc8;font-size:14px}
+    .hidden{display:none!important}
+    .message{padding:10px 12px;border-radius:8px;margin-top:12px;background:#263c39;color:#d8f2df}
+    .error{background:#482d35;color:#ffd9df}
+    .exam{padding:15px;border:1px solid #45536a;border-radius:10px;margin:12px 0}
+    .exam h3{margin:0;color:#e5d2a6}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .row>*{flex:1}
+    .status{font-size:13px;color:#d7bd83}
+    .option-input{margin-bottom:8px}
+    footer{text-align:center;color:#8e99aa;padding:25px;font-size:13px}
   </style>
 </head>
-
 <body>
+<header>
+  <h1>MR OMAR ELKATHERY</h1>
+  <p>منصة الدراسات والتاريخ</p>
+</header>
 
-  <main class="page">
+<main>
+  <section id="studentSection" class="card">
+    <h2>الامتحانات المتاحة</h2>
+    <p class="muted">أهلًا بك. اختر الامتحان الذي تريد الاطلاع عليه.</p>
+    <button id="loadExamsBtn" onclick="loadPublishedExams()">عرض الامتحانات</button>
+    <div id="studentMessage"></div>
+    <div id="studentExams"></div>
+  </section>
 
-    <div class="brand">MR OMAR ELKATHERY</div>
+  <section id="loginSection" class="card">
+    <h2>دخول المدرس</h2>
+    <p class="muted">هذه الصفحة مخصصة لإدارة المنصة.</p>
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" placeholder="البريد الإلكتروني">
+    <label for="password">كلمة المرور</label>
+    <input id="password" type="password" placeholder="كلمة المرور">
+    <button id="loginBtn" onclick="loginAdmin()">تسجيل الدخول</button>
+    <div id="loginMessage"></div>
+  </section>
 
-    <div class="brand-line"></div>
-
-    <h1>منصة الدراسات والتاريخ</h1>
-
-    <div class="english">
-      SOCIAL STUDIES & HISTORY
+  <section id="dashboard" class="hidden">
+    <div class="card">
+      <div class="row">
+        <h2>لوحة تحكم المدرس</h2>
+        <button class="secondary" onclick="logoutAdmin()">تسجيل الخروج</button>
+      </div>
+      <p class="muted">مرحبًا بك. من هنا يمكنك إنشاء الامتحانات وإدارة نشرها.</p>
     </div>
 
-    <p class="description">
-      رحلتك لفهم الماضي واكتشاف العالم تبدأ من هنا.
-      اختبر معلوماتك، وطوّر مهاراتك، واكتشف أسرار التاريخ والجغرافيا.
-    </p>
-
-    <div class="subjects">
-      <span class="subject">التاريخ</span>
-      <span class="subject">الجغرافيا</span>
-      <span class="subject">الحضارة</span>
+    <div class="card">
+      <h2>إنشاء امتحان جديد</h2>
+      <label for="examTitle">عنوان الامتحان</label>
+      <input id="examTitle" placeholder="مثال: امتحان الوحدة الأولى">
+      <label for="examDescription">وصف الامتحان</label>
+      <textarea id="examDescription" placeholder="اكتب وصفًا مختصرًا (اختياري)"></textarea>
+      <label for="examDuration">مدة الامتحان بالدقائق</label>
+      <input id="examDuration" type="number" min="1" value="30">
+      <button id="createExamBtn" onclick="createExam()">إنشاء الامتحان</button>
+      <div id="createExamMessage"></div>
     </div>
 
-    <div class="form-area">
+    <div class="card">
+      <h2>إضافة سؤال</h2>
+      <label for="questionExam">اختر الامتحان</label>
+      <select id="questionExam">
+        <option value="">تحميل الامتحانات...</option>
+      </select>
 
-      <label for="studentName">اسم الطالب بالكامل</label>
+      <label for="questionText">نص السؤال</label>
+      <textarea id="questionText" placeholder="اكتب السؤال هنا"></textarea>
 
-      <input
-        id="studentName"
-        type="text"
-        placeholder="اكتب اسمك هنا"
-        autocomplete="name"
-      >
+      <label>الاختيارات</label>
+      <input class="option-input" id="option1" placeholder="الاختيار الأول">
+      <input class="option-input" id="option2" placeholder="الاختيار الثاني">
+      <input class="option-input" id="option3" placeholder="الاختيار الثالث">
+      <input class="option-input" id="option4" placeholder="الاختيار الرابع">
 
-      <button id="startButton" onclick="startExam()">
-        عرض الامتحانات
+      <label for="correctAnswer">الإجابة الصحيحة</label>
+      <select id="correctAnswer">
+        <option value="">اختر الإجابة الصحيحة</option>
+        <option value="0">الاختيار الأول</option>
+        <option value="1">الاختيار الثاني</option>
+        <option value="2">الاختيار الثالث</option>
+        <option value="3">الاختيار الرابع</option>
+      </select>
+
+      <label for="explanation">توضيح الإجابة (اختياري)</label>
+      <textarea id="explanation" placeholder="اكتب شرح الإجابة الصحيحة"></textarea>
+
+      <button id="addQuestionBtn" onclick="addQuestion()">حفظ السؤال</button>
+      <div id="questionMessage"></div>
+    </div>
+
+    <div class="card">
+      <h2>إدارة الامتحانات</h2>
+      <button class="secondary" onclick="loadAdminExams()">تحديث القائمة</button>
+      <div id="adminExams"></div>
+    </div>
+  </section>
+</main>
+
+<footer>MR OMAR ELKATHERY · منصة الدراسات والتاريخ</footer>
+
+<script>
+const SUPABASE_URL = "https://dojfpnxtsgwyvohbelvs.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Z6Hxr7lh-WxT2-1wBY3dbg_9I9KhO28";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, isError=false) {
+  const el = $(id);
+  el.className = message ? "message" + (isError ? " error" : "") : "";
+  el.textContent = message;
+}
+
+async function loadPublishedExams() {
+  const btn = $("loadExamsBtn");
+  btn.disabled = true;
+  $("studentExams").innerHTML = "";
+  showMessage("studentMessage", "جاري تحميل الامتحانات...");
+
+  const { data, error } = await supabaseClient
+    .from("exams")
+    .select("id,title,description,duration_minutes")
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+
+  btn.disabled = false;
+
+  if (error) {
+    showMessage("studentMessage", "تعذر تحميل الامتحانات. حاول مرة أخرى.", true);
+    return;
+  }
+
+  showMessage("studentMessage", "");
+
+  if (!data || data.length === 0) {
+    $("studentExams").innerHTML = '<p class="muted">لا توجد امتحانات منشورة حاليًا.</p>';
+    return;
+  }
+
+  $("studentExams").innerHTML = data.map(exam => `
+    <div class="exam">
+      <h3>${escapeHTML(exam.title)}</h3>
+      <p>${escapeHTML(exam.description || "")}</p>
+      <p class="muted">المدة: ${Number(exam.duration_minutes)} دقيقة</p>
+      <span class="status">الامتحان منشور</span>
+    </div>
+  `).join("");
+}
+
+async function loginAdmin() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const btn = $("loginBtn");
+
+  if (!email || !password) {
+    showMessage("loginMessage", "اكتب البريد الإلكتروني وكلمة المرور.", true);
+    return;
+  }
+
+  btn.disabled = true;
+  showMessage("loginMessage", "جاري تسجيل الدخول...");
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    btn.disabled = false;
+    showMessage("loginMessage", "بيانات الدخول غير صحيحة أو تعذر تسجيل الدخول.", true);
+    return;
+  }
+
+  const { data: roleData, error: roleError } = await supabaseClient
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", data.user.id)
+    .maybeSingle();
+
+  if (roleError || roleData?.role !== "admin") {
+    await supabaseClient.auth.signOut();
+    btn.disabled = false;
+    showMessage("loginMessage", "هذا الحساب ليس لديه صلاحية دخول لوحة المدرس.", true);
+    return;
+  }
+
+  btn.disabled = false;
+  $("loginSection").classList.add("hidden");
+  $("studentSection").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("password").value = "";
+
+  await loadAdminExams();
+}
+
+async function logoutAdmin() {
+  await supabaseClient.auth.signOut();
+  $("dashboard").classList.add("hidden");
+  $("loginSection").classList.remove("hidden");
+  $("studentSection").classList.remove("hidden");
+  showMessage("loginMessage", "تم تسجيل الخروج.");
+}
+
+async function createExam() {
+  const title = $("examTitle").value.trim();
+  const description = $("examDescription").value.trim();
+  const duration = Number($("examDuration").value);
+  const btn = $("createExamBtn");
+
+  if (!title || !Number.isInteger(duration) || duration < 1) {
+    showMessage("createExamMessage", "اكتب عنوان الامتحان ومدة صحيحة.", true);
+    return;
+  }
+
+  btn.disabled = true;
+
+  const { data, error } = await supabaseClient
+    .from("exams")
+    .insert({
+      title,
+      description,
+      duration_minutes: duration,
+      is_published: false
+    })
+    .select("id,title")
+    .single();
+
+  btn.disabled = false;
+
+  if (error) {
+    showMessage("createExamMessage", "تعذر إنشاء الامتحان. راجع اتصالك وحاول مرة أخرى.", true);
+    return;
+  }
+
+  $("examTitle").value = "";
+  $("examDescription").value = "";
+  $("examDuration").value = "30";
+
+  showMessage("createExamMessage", "تم إنشاء الامتحان بنجاح، وهو غير منشور حاليًا.");
+  await loadAdminExams();
+
+  if (data?.id) $("questionExam").value = data.id;
+}
+
+async function addQuestion() {
+  const examId = $("questionExam").value;
+  const questionText = $("questionText").value.trim();
+  const options = [
+    $("option1").value.trim(),
+    $("option2").value.trim(),
+    $("option3").value.trim(),
+    $("option4").value.trim()
+  ];
+  const correctIndex = $("correctAnswer").value;
+  const explanation = $("explanation").value.trim();
+  const btn = $("addQuestionBtn");
+
+  if (!examId || !questionText || options.some(option => !option) || correctIndex === "") {
+    showMessage("questionMessage", "اختر امتحانًا واكتب السؤال والاختيارات الأربعة وحدد الإجابة الصحيحة.", true);
+    return;
+  }
+
+  btn.disabled = true;
+
+  const { data: question, error: questionError } = await supabaseClient
+    .from("questions")
+    .insert({
+      exam_id: examId,
+      question_text: questionText,
+      options,
+      points: 1
+    })
+    .select("id")
+    .single();
+
+  if (questionError) {
+    btn.disabled = false;
+    showMessage("questionMessage", "تعذر حفظ السؤال.", true);
+    return;
+  }
+
+  const { error: answerError } = await supabaseClient
+    .from("question_answers")
+    .insert({
+      question_id: question.id,
+      correct_answer: options[Number(correctIndex)],
+      explanation
+    });
+
+  if (answerError) {
+    await supabaseClient.from("questions").delete().eq("id", question.id);
+    btn.disabled = false;
+    showMessage("questionMessage", "لم يتم حفظ الإجابة الصحيحة؛ لم نحتفظ بالسؤال غير المكتمل. حاول مرة أخرى.", true);
+    return;
+  }
+
+  $("questionText").value = "";
+  $("option1").value = "";
+  $("option2").value = "";
+  $("option3").value = "";
+  $("option4").value = "";
+  $("correctAnswer").value = "";
+  $("explanation").value = "";
+
+  btn.disabled = false;
+  showMessage("questionMessage", "تم حفظ السؤال والإجابة الصحيحة بنجاح.");
+}
+
+async function loadAdminExams() {
+  const { data, error } = await supabaseClient
+    .from("exams")
+    .select("id,title,description,duration_minutes,is_published,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("adminExams").innerHTML = '<p class="muted">تعذر تحميل قائمة الامتحانات.</p>';
+    return;
+  }
+
+  const select = $("questionExam");
+  select.innerHTML = '<option value="">اختر الامتحان</option>';
+
+  (data || []).forEach(exam => {
+    const option = document.createElement("option");
+    option.value = exam.id;
+    option.textContent = exam.title;
+    select.appendChild(option);
+  });
+
+  if (!data || data.length === 0) {
+    $("adminExams").innerHTML = '<p class="muted">لم يتم إنشاء امتحانات بعد.</p>';
+    return;
+  }
+
+  $("adminExams").innerHTML = data.map(exam => `
+    <div class="exam">
+      <h3>${escapeHTML(exam.title)}</h3>
+      <p class="muted">المدة: ${Number(exam.duration_minutes)} دقيقة</p>
+      <p class="status">${exam.is_published ? "منشور للطلاب" : "غير منشور"}</p>
+      <button class="${exam.is_published ? "danger" : ""}" onclick="togglePublish('${exam.id}', ${!exam.is_published})">
+        ${exam.is_published ? "إخفاء الامتحان" : "نشر الامتحان"}
       </button>
-
-      <div id="message"></div>
-
-      <div id="examList" class="exam-list"></div>
-
     </div>
+  `).join("");
+}
 
-    <footer>
-      جميع الحقوق محفوظة © MR OMAR ELKATHERY
-    </footer>
+async function togglePublish(id, publish) {
+  const { error } = await supabaseClient
+    .from("exams")
+    .update({ is_published: publish })
+    .eq("id", id);
 
-  </main>
+  if (error) {
+    alert("تعذر تحديث حالة الامتحان.");
+    return;
+  }
 
-  <script>
-    const SUPABASE_URL =
-      "https://dojfpnxtsgwyvohbelvs.supabase.co";
+  await loadAdminExams();
+}
 
-    const SUPABASE_KEY =
-      "sb_publishable_Z6Hxr7lh-WxT2-1wBY3dbg_9I9KhO28";
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    async function startExam() {
-      const name = document.getElementById("studentName").value.trim();
-      const message = document.getElementById("message");
-      const examList = document.getElementById("examList");
-      const button = document.getElementById("startButton");
-
-      examList.innerHTML = "";
-
-      if (!name) {
-        message.textContent = "من فضلك اكتب اسمك بالكامل أولاً.";
-        return;
-      }
-
-      button.disabled = true;
-      message.textContent = "جاري تحميل الامتحانات...";
-
-      try {
-        const { data, error } = await supabaseClient
-          .from("exams")
-          .select("id, title, description, duration_minutes")
-          .eq("is_published", true)
-          .order("created_at", { ascending: false });
-
-        if (error) throw error;
-
-        if (!data || data.length === 0) {
-          message.textContent =
-            "أهلاً بك يا " + name + "، لا توجد امتحانات منشورة حاليًا.";
-          return;
-        }
-
-        message.textContent =
-          "أهلاً بك يا " + name + "، الامتحانات المتاحة:";
-
-        data.forEach(function(exam) {
-          const card = document.createElement("div");
-          card.className = "exam-card";
-
-          const title = document.createElement("h3");
-          title.textContent = exam.title;
-
-          const description = document.createElement("p");
-          description.textContent =
-            exam.description || "لا يوجد وصف لهذا الامتحان.";
-
-          const duration = document.createElement("p");
-          duration.textContent =
-            "مدة الامتحان: " + exam.duration_minutes + " دقيقة";
-
-          card.appendChild(title);
-          card.appendChild(description);
-          card.appendChild(duration);
-
-          examList.appendChild(card);
-        });
-
-      } catch (error) {
-        console.error("Supabase error:", error);
-        message.textContent =
-          "تعذر تحميل الامتحانات. تأكد من الاتصال بقاعدة البيانات وإعدادات الصلاحيات.";
-      } finally {
-        button.disabled = false;
-      }
-    }
-  </script>
-
+loadPublishedExams();
+</script>
 </body>
 </html>
