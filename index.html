@@ -2,399 +2,542 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MR OMAR ELKATHERY | منصة الدراسات والتاريخ</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#101827;color:#f4f0e6;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-    header{padding:28px 18px;text-align:center;background:#172338;border-bottom:1px solid #b99a5b}
-    header h1{margin:0;color:#d7bd83;font-size:25px;letter-spacing:1px}
-    header p{margin:5px 0 0;color:#c9c5bb}
-    main{width:min(900px,92%);margin:28px auto}
-    .card{background:#1a273b;border:1px solid #344158;border-radius:14px;padding:22px;margin-bottom:20px}
-    h2{color:#d7bd83;margin-top:0;font-size:21px}
-    label{display:block;margin:12px 0 5px;color:#e6ddc9}
-    input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #526078;background:#101827;color:#fff;font:inherit}
-    textarea{min-height:80px;resize:vertical}
-    button{border:0;border-radius:8px;padding:11px 18px;margin-top:14px;background:#b99a5b;color:#101827;font-weight:bold;font-size:15px;cursor:pointer}
-    button.secondary{background:#34445e;color:#fff}
-    button.danger{background:#8d4141;color:white}
-    button:disabled{opacity:.6;cursor:wait}
-    .muted{color:#b6bdc8;font-size:14px}
-    .hidden{display:none!important}
-    .message{padding:10px 12px;border-radius:8px;margin-top:12px;background:#263c39;color:#d8f2df}
-    .error{background:#482d35;color:#ffd9df}
-    .exam{padding:15px;border:1px solid #45536a;border-radius:10px;margin:12px 0}
-    .exam h3{margin:0;color:#e5d2a6}
-    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .row>*{flex:1}
-    .status{font-size:13px;color:#d7bd83}
-    .option-input{margin-bottom:8px}
-    footer{text-align:center;color:#8e99aa;padding:25px;font-size:13px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Omar Elkathery | Exams</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#101827;--panel:#1b2940;--gold:#d9ad60;--text:#f4f1e9;--muted:#aeb9ca;--red:#d96767;--green:#58bd91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.7}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid #344158;background:#121d2e}
+header h1{color:var(--gold);margin:0;font-size:25px}
+header p{margin:4px;color:var(--muted)}
+main{max-width:850px;margin:25px auto;padding:0 14px}
+.card{background:var(--panel);border:1px solid #344158;border-radius:15px;padding:20px;margin-bottom:16px}
+h2,h3{color:var(--gold);margin-top:0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:9px;border:1px solid #46546a;background:#101827;color:white;font-size:16px}
+textarea{min-height:90px}
+button{background:var(--gold);color:#172033;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#34445e;color:white}
+button.danger{background:var(--red);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.exam-item,.question{background:#24344d;padding:15px;border-radius:10px;margin:12px 0}
+.option{display:block;background:#17243a;padding:10px;border-radius:8px;margin:8px 0;cursor:pointer}
+.option input{width:auto;margin:0 8px}
+.timer{position:sticky;top:0;background:#263852;border:1px solid var(--gold);border-radius:10px;padding:10px;text-align:center;font-size:22px;color:var(--gold);z-index:3}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;background:#34445e;color:#fff;font-size:12px}
+hr{border:0;border-top:1px solid #46546a;margin:18px 0}
+.feedback{background:#172a30;border-right:4px solid var(--green);padding:12px;border-radius:8px;margin:10px 0}
+.error{color:#ff9292}.success{color:#78d9a8}
+.small{font-size:13px}
+</style>
 </head>
 <body>
 <header>
-  <h1>MR OMAR ELKATHERY</h1>
-  <p>منصة الدراسات والتاريخ</p>
+<h1>Mr Omar Elkathery</h1>
+<p>Online Exams Platform</p>
 </header>
 
 <main>
-  <section id="studentSection" class="card">
-    <h2>الامتحانات المتاحة</h2>
-    <p class="muted">أهلًا بك. اختر الامتحان الذي تريد الاطلاع عليه.</p>
-    <button id="loadExamsBtn" onclick="loadPublishedExams()">عرض الامتحانات</button>
-    <div id="studentMessage"></div>
-    <div id="studentExams"></div>
-  </section>
+<section id="home" class="card">
+<h2>مرحبًا بك في منصة مستر عمر الكثيري</h2>
+<p class="muted">اكتب اسمك الكامل لعرض الامتحانات المتاحة.</p>
+<label>اسم الطالب</label>
+<input id="studentName" placeholder="اكتب اسمك بالكامل">
+<button onclick="loadExams()">عرض الامتحانات</button>
+<button class="secondary" onclick="showLogin()">دخول المدرس</button>
+<div id="examList"></div>
+</section>
 
-  <section id="loginSection" class="card">
-    <h2>دخول المدرس</h2>
-    <p class="muted">هذه الصفحة مخصصة لإدارة المنصة.</p>
-    <label for="email">البريد الإلكتروني</label>
-    <input id="email" type="email" placeholder="البريد الإلكتروني">
-    <label for="password">كلمة المرور</label>
-    <input id="password" type="password" placeholder="كلمة المرور">
-    <button id="loginBtn" onclick="loginAdmin()">تسجيل الدخول</button>
-    <div id="loginMessage"></div>
-  </section>
+<section id="login" class="card hidden">
+<h2>دخول المدرس</h2>
+<label>البريد الإلكتروني</label>
+<input id="adminEmail" type="email" placeholder="البريد الإلكتروني">
+<label>كلمة المرور</label>
+<input id="adminPassword" type="password" placeholder="كلمة المرور">
+<button onclick="adminLogin()">دخول</button>
+<button class="secondary" onclick="showHome()">رجوع</button>
+<div id="loginMessage"></div>
+</section>
 
-  <section id="dashboard" class="hidden">
-    <div class="card">
-      <div class="row">
-        <h2>لوحة تحكم المدرس</h2>
-        <button class="secondary" onclick="logoutAdmin()">تسجيل الخروج</button>
-      </div>
-      <p class="muted">مرحبًا بك. من هنا يمكنك إنشاء الامتحانات وإدارة نشرها.</p>
-    </div>
+<section id="admin" class="hidden">
+<div class="card">
+<h2>لوحة تحكم المدرس</h2>
+<p class="muted">إدارة الامتحانات والأسئلة والنتائج.</p>
+<button onclick="showAdminTab('exams')">الامتحانات</button>
+<button onclick="showAdminTab('results')">النتائج</button>
+<button class="secondary" onclick="adminLogout()">تسجيل الخروج</button>
+</div>
 
-    <div class="card">
-      <h2>إنشاء امتحان جديد</h2>
-      <label for="examTitle">عنوان الامتحان</label>
-      <input id="examTitle" placeholder="مثال: امتحان الوحدة الأولى">
-      <label for="examDescription">وصف الامتحان</label>
-      <textarea id="examDescription" placeholder="اكتب وصفًا مختصرًا (اختياري)"></textarea>
-      <label for="examDuration">مدة الامتحان بالدقائق</label>
-      <input id="examDuration" type="number" min="1" value="30">
-      <button id="createExamBtn" onclick="createExam()">إنشاء الامتحان</button>
-      <div id="createExamMessage"></div>
-    </div>
+<div id="adminExams" class="card">
+<h3>إنشاء امتحان جديد</h3>
+<label>عنوان الامتحان</label>
+<input id="newExamTitle" placeholder="مثال: امتحان الوحدة الأولى">
+<label>وصف الامتحان</label>
+<textarea id="newExamDescription" placeholder="وصف مختصر للامتحان"></textarea>
+<label>مدة الامتحان بالدقائق</label>
+<input id="newExamDuration" type="number" min="1" value="30">
+<button onclick="createExam()">إنشاء الامتحان</button>
+<hr>
+<h3>الامتحانات الحالية</h3>
+<div id="adminExamList"></div>
+</div>
 
-    <div class="card">
-      <h2>إضافة سؤال</h2>
-      <label for="questionExam">اختر الامتحان</label>
-      <select id="questionExam">
-        <option value="">تحميل الامتحانات...</option>
-      </select>
+<div id="adminQuestions" class="card hidden">
+<button class="secondary" onclick="showAdminTab('exams')">رجوع للامتحانات</button>
+<h3 id="questionExamTitle">إدارة الأسئلة</h3>
+<label>نص السؤال</label>
+<textarea id="questionText" placeholder="اكتب السؤال هنا"></textarea>
+<label>نوع السؤال</label>
+<select id="questionType" onchange="questionTypeChanged()">
+<option value="mcq">اختيار من متعدد</option>
+<option value="true_false">صح أو خطأ</option>
+<option value="essay">سؤال مقالي</option>
+</select>
+<div id="optionsArea">
+<label>الاختيارات (اكتب كل اختيار في سطر)</label>
+<textarea id="questionOptions" placeholder="الاختيار الأول&#10;الاختيار الثاني&#10;الاختيار الثالث&#10;الاختيار الرابع"></textarea>
+<label>الإجابة الصحيحة (اكتبها بنفس نص الاختيار)</label>
+<input id="correctAnswer" placeholder="الإجابة الصحيحة">
+</div>
+<label>درجة السؤال</label>
+<input id="questionPoints" type="number" min="1" value="1">
+<label>توضيح الإجابة</label>
+<textarea id="questionExplanation" placeholder="شرح مختصر للإجابة الصحيحة"></textarea>
+<button onclick="addQuestion()">إضافة السؤال</button>
+<hr>
+<h3>أسئلة هذا الامتحان</h3>
+<div id="questionList"></div>
+</div>
 
-      <label for="questionText">نص السؤال</label>
-      <textarea id="questionText" placeholder="اكتب السؤال هنا"></textarea>
+<div id="adminResults" class="card hidden">
+<h3>نتائج الطلاب</h3>
+<button onclick="loadResults()">تحديث النتائج</button>
+<div id="resultsList"></div>
+</div>
+</section>
 
-      <label>الاختيارات</label>
-      <input class="option-input" id="option1" placeholder="الاختيار الأول">
-      <input class="option-input" id="option2" placeholder="الاختيار الثاني">
-      <input class="option-input" id="option3" placeholder="الاختيار الثالث">
-      <input class="option-input" id="option4" placeholder="الاختيار الرابع">
+<section id="takingExam" class="hidden">
+<div class="card">
+<h2 id="takingTitle">الامتحان</h2>
+<div class="timer">الوقت المتبقي: <span id="timer">--:--</span></div>
+<p class="muted small">يتم حفظ إجاباتك تلقائيًا أثناء الامتحان.</p>
+<div id="questionsArea"></div>
+<button id="submitButton" onclick="finishExam()">تسليم الامتحان</button>
+</div>
+</section>
 
-      <label for="correctAnswer">الإجابة الصحيحة</label>
-      <select id="correctAnswer">
-        <option value="">اختر الإجابة الصحيحة</option>
-        <option value="0">الاختيار الأول</option>
-        <option value="1">الاختيار الثاني</option>
-        <option value="2">الاختيار الثالث</option>
-        <option value="3">الاختيار الرابع</option>
-      </select>
-
-      <label for="explanation">توضيح الإجابة (اختياري)</label>
-      <textarea id="explanation" placeholder="اكتب شرح الإجابة الصحيحة"></textarea>
-
-      <button id="addQuestionBtn" onclick="addQuestion()">حفظ السؤال</button>
-      <div id="questionMessage"></div>
-    </div>
-
-    <div class="card">
-      <h2>إدارة الامتحانات</h2>
-      <button class="secondary" onclick="loadAdminExams()">تحديث القائمة</button>
-      <div id="adminExams"></div>
-    </div>
-  </section>
+<section id="examResult" class="card hidden">
+<h2>تم تسليم الامتحان</h2>
+<div id="resultContent"></div>
+<button onclick="showHome()">العودة للرئيسية</button>
+</section>
 </main>
-
-<footer>MR OMAR ELKATHERY · منصة الدراسات والتاريخ</footer>
 
 <script>
 const SUPABASE_URL = "https://dojfpnxtsgwyvohbelvs.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Z6Hxr7lh-WxT2-1wBY3dbg_9I9KhO28";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const $ = id => document.getElementById(id);
+let currentExam = null;
+let currentQuestions = [];
+let currentSubmission = null;
+let attemptToken = null;
+let answers = {};
+let timerInterval = null;
+let saveTimeout = null;
+let activeExamId = null;
+let adminUser = null;
 
-function showMessage(id, message, isError=false) {
-  const el = $(id);
-  el.className = message ? "message" + (isError ? " error" : "") : "";
-  el.textContent = message;
+function el(id){return document.getElementById(id)}
+function show(id){
+["home","login","admin","takingExam","examResult"].forEach(x=>el(x).classList.add("hidden"));
+el(id).classList.remove("hidden");
+}
+function showHome(){show("home")}
+function showLogin(){show("login")}
+function message(id,text,cls=""){
+el(id).innerHTML=`<p class="${cls}">${escapeHtml(text)}</p>`;
+}
+function escapeHtml(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function formatTime(seconds){
+seconds=Math.max(0,seconds);
+return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
 }
 
-async function loadPublishedExams() {
-  const btn = $("loadExamsBtn");
-  btn.disabled = true;
-  $("studentExams").innerHTML = "";
-  showMessage("studentMessage", "جاري تحميل الامتحانات...");
-
-  const { data, error } = await supabaseClient
-    .from("exams")
-    .select("id,title,description,duration_minutes")
-    .eq("is_published", true)
-    .order("created_at", { ascending: false });
-
-  btn.disabled = false;
-
-  if (error) {
-    showMessage("studentMessage", "تعذر تحميل الامتحانات. حاول مرة أخرى.", true);
-    return;
-  }
-
-  showMessage("studentMessage", "");
-
-  if (!data || data.length === 0) {
-    $("studentExams").innerHTML = '<p class="muted">لا توجد امتحانات منشورة حاليًا.</p>';
-    return;
-  }
-
-  $("studentExams").innerHTML = data.map(exam => `
-    <div class="exam">
-      <h3>${escapeHTML(exam.title)}</h3>
-      <p>${escapeHTML(exam.description || "")}</p>
-      <p class="muted">المدة: ${Number(exam.duration_minutes)} دقيقة</p>
-      <span class="status">الامتحان منشور</span>
-    </div>
-  `).join("");
+async function loadExams(){
+const name=el("studentName").value.trim();
+if(name.length<2){alert("اكتب اسمك بالكامل أولًا");return}
+const box=el("examList");
+box.innerHTML="<p>جاري تحميل الامتحانات...</p>";
+const {data,error}=await db.from("exams")
+.select("id,title,description,duration_minutes")
+.eq("is_published",true).order("created_at",{ascending:false});
+if(error){box.innerHTML='<p class="error">تعذر تحميل الامتحانات. حاول مرة أخرى.</p>';return}
+if(!data||!data.length){box.innerHTML="<p class='muted'>لا توجد امتحانات منشورة حاليًا.</p>";return}
+box.innerHTML="<h3>الامتحانات المتاحة</h3>"+data.map(ex=>`
+<div class="exam-item">
+<h3>${escapeHtml(ex.title)}</h3>
+<p>${escapeHtml(ex.description||"")}</p>
+<p class="muted">المدة: ${ex.duration_minutes} دقيقة</p>
+<button onclick="startExam('${ex.id}')">ابدأ الامتحان</button>
+</div>`).join("");
 }
 
-async function loginAdmin() {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  const btn = $("loginBtn");
-
-  if (!email || !password) {
-    showMessage("loginMessage", "اكتب البريد الإلكتروني وكلمة المرور.", true);
-    return;
-  }
-
-  btn.disabled = true;
-  showMessage("loginMessage", "جاري تسجيل الدخول...");
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    btn.disabled = false;
-    showMessage("loginMessage", "بيانات الدخول غير صحيحة أو تعذر تسجيل الدخول.", true);
-    return;
-  }
-
-  const { data: roleData, error: roleError } = await supabaseClient
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
-
-  if (roleError || roleData?.role !== "admin") {
-    await supabaseClient.auth.signOut();
-    btn.disabled = false;
-    showMessage("loginMessage", "هذا الحساب ليس لديه صلاحية دخول لوحة المدرس.", true);
-    return;
-  }
-
-  btn.disabled = false;
-  $("loginSection").classList.add("hidden");
-  $("studentSection").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("password").value = "";
-
-  await loadAdminExams();
+async function startExam(examId){
+const name=el("studentName").value.trim();
+if(name.length<2){alert("اكتب اسمك أولًا");return}
+const {data,error}=await db.rpc("start_exam_v2",{
+p_exam_id:examId,p_student_name:name
+});
+if(error){alert("تعذر بدء الامتحان: "+error.message);return}
+currentExam=data;
+currentSubmission=data.submission_id;
+attemptToken=data.attempt_token;
+currentQuestions=data.questions||[];
+answers={};
+const {data:exam}=await db.from("exams").select("title").eq("id",examId).single();
+el("takingTitle").textContent=exam?.title||"الامتحان";
+renderQuestions();
+show("takingExam");
+startTimer(data.expires_at);
 }
 
-async function logoutAdmin() {
-  await supabaseClient.auth.signOut();
-  $("dashboard").classList.add("hidden");
-  $("loginSection").classList.remove("hidden");
-  $("studentSection").classList.remove("hidden");
-  showMessage("loginMessage", "تم تسجيل الخروج.");
+function renderQuestions(){
+const area=el("questionsArea");
+if(!currentQuestions.length){area.innerHTML="<p>لا توجد أسئلة في هذا الامتحان.</p>";return}
+area.innerHTML=currentQuestions.map((q,index)=>{
+let control="";
+if(q.question_type==="essay"){
+control=`<textarea id="answer_${q.id}" placeholder="اكتب إجابتك هنا..." oninput="answerChanged('${q.id}',this.value)">${escapeHtml(answers[q.id]||"")}</textarea>`;
+}else{
+let opts=q.question_type==="true_false"?["صح","خطأ"]:(Array.isArray(q.options)?q.options:[]);
+control=opts.map((opt,i)=>`
+<label class="option">
+<input type="radio" name="q_${q.id}" value="${escapeHtml(opt)}"
+${answers[q.id]===String(opt)?"checked":""}
+onchange="answerChanged('${q.id}',this.value)">
+${escapeHtml(opt)}
+</label>`).join("");
+}
+return `<div class="question">
+<strong>${index+1}. ${escapeHtml(q.question_text)}</strong>
+<p class="muted small">الدرجة: ${q.points||1}</p>
+${control}
+</div>`;
+}).join("");
 }
 
-async function createExam() {
-  const title = $("examTitle").value.trim();
-  const description = $("examDescription").value.trim();
-  const duration = Number($("examDuration").value);
-  const btn = $("createExamBtn");
-
-  if (!title || !Number.isInteger(duration) || duration < 1) {
-    showMessage("createExamMessage", "اكتب عنوان الامتحان ومدة صحيحة.", true);
-    return;
-  }
-
-  btn.disabled = true;
-
-  const { data, error } = await supabaseClient
-    .from("exams")
-    .insert({
-      title,
-      description,
-      duration_minutes: duration,
-      is_published: false
-    })
-    .select("id,title")
-    .single();
-
-  btn.disabled = false;
-
-  if (error) {
-    showMessage("createExamMessage", "تعذر إنشاء الامتحان. راجع اتصالك وحاول مرة أخرى.", true);
-    return;
-  }
-
-  $("examTitle").value = "";
-  $("examDescription").value = "";
-  $("examDuration").value = "30";
-
-  showMessage("createExamMessage", "تم إنشاء الامتحان بنجاح، وهو غير منشور حاليًا.");
-  await loadAdminExams();
-
-  if (data?.id) $("questionExam").value = data.id;
+function answerChanged(questionId,value){
+answers[questionId]=value;
+clearTimeout(saveTimeout);
+saveTimeout=setTimeout(saveProgress,500);
 }
 
-async function addQuestion() {
-  const examId = $("questionExam").value;
-  const questionText = $("questionText").value.trim();
-  const options = [
-    $("option1").value.trim(),
-    $("option2").value.trim(),
-    $("option3").value.trim(),
-    $("option4").value.trim()
-  ];
-  const correctIndex = $("correctAnswer").value;
-  const explanation = $("explanation").value.trim();
-  const btn = $("addQuestionBtn");
-
-  if (!examId || !questionText || options.some(option => !option) || correctIndex === "") {
-    showMessage("questionMessage", "اختر امتحانًا واكتب السؤال والاختيارات الأربعة وحدد الإجابة الصحيحة.", true);
-    return;
-  }
-
-  btn.disabled = true;
-
-  const { data: question, error: questionError } = await supabaseClient
-    .from("questions")
-    .insert({
-      exam_id: examId,
-      question_text: questionText,
-      options,
-      points: 1
-    })
-    .select("id")
-    .single();
-
-  if (questionError) {
-    btn.disabled = false;
-    showMessage("questionMessage", "تعذر حفظ السؤال.", true);
-    return;
-  }
-
-  const { error: answerError } = await supabaseClient
-    .from("question_answers")
-    .insert({
-      question_id: question.id,
-      correct_answer: options[Number(correctIndex)],
-      explanation
-    });
-
-  if (answerError) {
-    await supabaseClient.from("questions").delete().eq("id", question.id);
-    btn.disabled = false;
-    showMessage("questionMessage", "لم يتم حفظ الإجابة الصحيحة؛ لم نحتفظ بالسؤال غير المكتمل. حاول مرة أخرى.", true);
-    return;
-  }
-
-  $("questionText").value = "";
-  $("option1").value = "";
-  $("option2").value = "";
-  $("option3").value = "";
-  $("option4").value = "";
-  $("correctAnswer").value = "";
-  $("explanation").value = "";
-
-  btn.disabled = false;
-  showMessage("questionMessage", "تم حفظ السؤال والإجابة الصحيحة بنجاح.");
+async function saveProgress(){
+if(!currentSubmission||!attemptToken)return;
+const {error}=await db.rpc("save_exam_progress_v2",{
+p_submission_id:currentSubmission,
+p_attempt_token:attemptToken,
+p_answers:answers
+});
+if(error)console.warn("تعذر حفظ الإجابات:",error.message);
 }
 
-async function loadAdminExams() {
-  const { data, error } = await supabaseClient
-    .from("exams")
-    .select("id,title,description,duration_minutes,is_published,created_at")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    $("adminExams").innerHTML = '<p class="muted">تعذر تحميل قائمة الامتحانات.</p>';
-    return;
-  }
-
-  const select = $("questionExam");
-  select.innerHTML = '<option value="">اختر الامتحان</option>';
-
-  (data || []).forEach(exam => {
-    const option = document.createElement("option");
-    option.value = exam.id;
-    option.textContent = exam.title;
-    select.appendChild(option);
-  });
-
-  if (!data || data.length === 0) {
-    $("adminExams").innerHTML = '<p class="muted">لم يتم إنشاء امتحانات بعد.</p>';
-    return;
-  }
-
-  $("adminExams").innerHTML = data.map(exam => `
-    <div class="exam">
-      <h3>${escapeHTML(exam.title)}</h3>
-      <p class="muted">المدة: ${Number(exam.duration_minutes)} دقيقة</p>
-      <p class="status">${exam.is_published ? "منشور للطلاب" : "غير منشور"}</p>
-      <button class="${exam.is_published ? "danger" : ""}" onclick="togglePublish('${exam.id}', ${!exam.is_published})">
-        ${exam.is_published ? "إخفاء الامتحان" : "نشر الامتحان"}
-      </button>
-    </div>
-  `).join("");
+function startTimer(expiresAt){
+clearInterval(timerInterval);
+const end=new Date(expiresAt).getTime();
+const tick=()=>{
+const remaining=Math.floor((end-Date.now())/1000);
+el("timer").textContent=formatTime(remaining);
+if(remaining<=0){
+clearInterval(timerInterval);
+el("timer").textContent="00:00";
+finishExam(true);
+}
+};
+tick();
+timerInterval=setInterval(tick,1000);
 }
 
-async function togglePublish(id, publish) {
-  const { error } = await supabaseClient
-    .from("exams")
-    .update({ is_published: publish })
-    .eq("id", id);
-
-  if (error) {
-    alert("تعذر تحديث حالة الامتحان.");
-    return;
-  }
-
-  await loadAdminExams();
+async function finishExam(auto=false){
+if(!currentSubmission)return;
+if(!auto&&!confirm("هل أنت متأكد من تسليم الامتحان؟"))return;
+el("submitButton").disabled=true;
+clearInterval(timerInterval);
+clearTimeout(saveTimeout);
+await saveProgress();
+const {data,error}=await db.rpc("finalize_exam_v2",{
+p_submission_id:currentSubmission,
+p_attempt_token:attemptToken
+});
+el("submitButton").disabled=false;
+if(error){
+alert("تعذر تسليم الامتحان: "+error.message);
+return;
+}
+showResult(data);
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+function showResult(data){
+show("examResult");
+let html=`<h3>درجتك: ${data.score} من ${data.total_score}</h3>`;
+html+=`<p class="muted">حالة الامتحان: ${data.status==="expired"?"انتهى الوقت": "تم التسليم"}</p>`;
+(data.feedback||[]).forEach((f,i)=>{
+html+=`<div class="feedback">
+<strong>${i+1}. ${escapeHtml(f.question_text)}</strong><br>
+إجابتك: ${escapeHtml(f.student_answer||"لم تتم الإجابة")}<br>`;
+if(f.question_type==="essay"){
+html+="<span class='muted'>السؤال المقالي ينتظر مراجعة المدرس.</span>";
+}else{
+html+=`الإجابة الصحيحة: ${escapeHtml(f.correct_answer||"غير محددة")}<br>
+التوضيح: ${escapeHtml(f.explanation||"لا يوجد توضيح")}`;
+}
+html+="</div>";
+});
+el("resultContent").innerHTML=html;
+currentSubmission=null;
 }
 
-loadPublishedExams();
+async function adminLogin(){
+const email=el("adminEmail").value.trim();
+const password=el("adminPassword").value;
+message("loginMessage","جاري تسجيل الدخول...");
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){message("loginMessage","بيانات الدخول غير صحيحة: "+error.message,"error");return}
+const {data:role,error:roleError}=await db.from("user_roles")
+.select("role").eq("user_id",data.user.id).maybeSingle();
+if(roleError||!role||role.role!=="admin"){
+await db.auth.signOut();
+message("loginMessage","هذا الحساب ليس لديه صلاحية المدرس.","error");
+return;
+}
+adminUser=data.user;
+show("admin");
+showAdminTab("exams");
+loadAdminExams();
+}
+
+async function adminLogout(){
+await db.auth.signOut();
+adminUser=null;
+showHome();
+}
+
+function showAdminTab(tab){
+el("adminExams").classList.toggle("hidden",tab!=="exams");
+el("adminQuestions").classList.add("hidden");
+el("adminResults").classList.toggle("hidden",tab!=="results");
+if(tab==="results")loadResults();
+}
+
+async function createExam(){
+const title=el("newExamTitle").value.trim();
+const description=el("newExamDescription").value.trim();
+const duration=parseInt(el("newExamDuration").value,10);
+if(!title||!duration||duration<1){alert("اكتب عنوان الامتحان ومدة صحيحة");return}
+const {error}=await db.from("exams").insert({
+title,description,duration_minutes:duration,is_published:false
+});
+if(error){alert("تعذر إنشاء الامتحان: "+error.message);return}
+el("newExamTitle").value="";
+el("newExamDescription").value="";
+alert("تم إنشاء الامتحان. أضف الأسئلة ثم انشره.");
+loadAdminExams();
+}
+
+async function loadAdminExams(){
+const box=el("adminExamList");
+box.innerHTML="جاري التحميل...";
+const {data,error}=await db.from("exams").select("*").order("created_at",{ascending:false});
+if(error){box.innerHTML='<p class="error">تعذر تحميل الامتحانات.</p>';return}
+box.innerHTML=(data||[]).map(ex=>`
+<div class="exam-item">
+<h3>${escapeHtml(ex.title)}</h3>
+<p>${ex.is_published?'<span class="badge">منشور</span>':'<span class="badge">غير منشور</span>'}</p>
+<button onclick="openQuestions('${ex.id}','${escapeHtml(ex.title).replace(/'/g,"&#39;")}')">إدارة الأسئلة</button>
+<button class="secondary" onclick="togglePublish('${ex.id}',${!ex.is_published})">${ex.is_published?"إلغاء النشر":"نشر الامتحان"}</button>
+<button class="danger" onclick="deleteExam('${ex.id}')">حذف</button>
+</div>`).join("")||"<p>لا توجد امتحانات بعد.</p>";
+}
+
+async function togglePublish(id,value){
+const {error}=await db.from("exams").update({is_published:value}).eq("id",id);
+if(error){alert("تعذر تعديل حالة النشر: "+error.message);return}
+loadAdminExams();
+}
+
+async function deleteExam(id){
+if(!confirm("هل تريد حذف الامتحان؟ احذف الأسئلة والنتائج المرتبطة به أولًا إن وجدت."))return;
+const {error}=await db.from("exams").delete().eq("id",id);
+if(error){alert("تعذر الحذف. قد توجد نتائج مرتبطة بالامتحان.");return}
+loadAdminExams();
+}
+
+async function openQuestions(id,title){
+activeExamId=id;
+el("questionExamTitle").textContent="أسئلة: "+title;
+el("adminExams").classList.add("hidden");
+el("adminResults").classList.add("hidden");
+el("adminQuestions").classList.remove("hidden");
+questionTypeChanged();
+loadQuestions();
+}
+
+function questionTypeChanged(){
+const type=el("questionType").value;
+el("optionsArea").classList.toggle("hidden",type==="essay");
+if(type==="true_false"){
+el("questionOptions").value="صح\nخطأ";
+}
+}
+
+async function addQuestion(){
+const text=el("questionText").value.trim();
+const type=el("questionType").value;
+const points=parseInt(el("questionPoints").value,10)||1;
+const explanation=el("questionExplanation").value.trim();
+if(!text){alert("اكتب نص السؤال");return}
+let options=[];
+let correct="";
+if(type==="mcq"){
+options=el("questionOptions").value.split("\n").map(x=>x.trim()).filter(Boolean);
+correct=el("correctAnswer").value.trim();
+if(options.length<2||!options.includes(correct)){
+alert("اكتب اختيارين على الأقل، وحدد الإجابة الصحيحة بنفس نص الاختيار.");return;
+}
+}else if(type==="true_false"){
+options=["صح","خطأ"];
+correct=el("correctAnswer").value.trim();
+if(!["صح","خطأ"].includes(correct)){
+alert("اكتب الإجابة الصحيحة: صح أو خطأ");return;
+}
+}
+const {data:question,error}=await db.from("questions").insert({
+exam_id:activeExamId,question_text:text,question_type:type,options,points
+}).select().single();
+if(error){alert("تعذر إضافة السؤال: "+error.message);return}
+if(type!=="essay"){
+const {error:answerError}=await db.from("question_answers").insert({
+question_id:question.id,correct_answer:correct,explanation
+});
+if(answerError){
+await db.from("questions").delete().eq("id",question.id);
+alert("تعذر حفظ الإجابة الصحيحة: "+answerError.message);return;
+}
+}
+el("questionText").value="";
+el("questionExplanation").value="";
+el("correctAnswer").value="";
+el("questionOptions").value="";
+loadQuestions();
+}
+
+async function loadQuestions(){
+const box=el("questionList");
+const {data,error}=await db.from("questions").select("*").eq("exam_id",activeExamId).order("created_at");
+if(error){box.innerHTML="تعذر تحميل الأسئلة.";return}
+box.innerHTML=(data||[]).map((q,i)=>`
+<div class="exam-item">
+<strong>${i+1}. ${escapeHtml(q.question_text)}</strong>
+<p class="muted small">النوع: ${q.question_type} | الدرجة: ${q.points}</p>
+<button class="danger" onclick="deleteQuestion('${q.id}')">حذف السؤال</button>
+</div>`).join("")||"<p>لم تتم إضافة أسئلة بعد.</p>";
+}
+
+async function deleteQuestion(id){
+if(!confirm("حذف السؤال؟"))return;
+const {error}=await db.from("questions").delete().eq("id",id);
+if(error){alert("تعذر حذف السؤال.");return}
+loadQuestions();
+}
+
+async function loadResults(){
+const box=el("resultsList");
+box.innerHTML="جاري تحميل النتائج...";
+const {data:subs,error}=await db.from("submissions")
+.select("id,student_id,exam_id,score,total_score,status,submitted_at,manual_score")
+.order("submitted_at",{ascending:false});
+if(error){box.innerHTML='<p class="error">تعذر تحميل النتائج.</p>';return}
+if(!subs?.length){box.innerHTML="<p>لا توجد نتائج حتى الآن.</p>";return}
+const studentIds=[...new Set(subs.map(s=>s.student_id).filter(Boolean))];
+const examIds=[...new Set(subs.map(s=>s.exam_id).filter(Boolean))];
+const [{data:students},{data:exams}]=await Promise.all([
+db.from("students").select("id,full_name").in("id",studentIds),
+db.from("exams").select("id,title").in("id",examIds)
+]);
+const studentMap=Object.fromEntries((students||[]).map(s=>[s.id,s.full_name]));
+const examMap=Object.fromEntries((exams||[]).map(e=>[e.id,e.title]));
+box.innerHTML=subs.map(s=>`
+<div class="exam-item">
+<strong>${escapeHtml(studentMap[s.student_id]||"طالب")}</strong>
+<p>${escapeHtml(examMap[s.exam_id]||"امتحان")}</p>
+<p>الدرجة الحالية: ${s.score??0} / ${s.total_score??0}</p>
+<p class="muted small">الحالة: ${escapeHtml(s.status||"")}</p>
+<button onclick="openGrading('${s.id}','${s.exam_id}')">مراجعة وتصحيح المقالي</button>
+</div>`).join("");
+}
+
+async function openGrading(submissionId,examId){
+const box=el("resultsList");
+box.innerHTML="جاري تحميل إجابات الطالب...";
+const {data:sub,error}=await db.from("submissions")
+.select("*").eq("id",submissionId).single();
+if(error){box.innerHTML="تعذر تحميل المحاولة.";return}
+const {data:questions}=await db.from("questions").select("*").eq("exam_id",examId);
+const essay=(questions||[]).filter(q=>q.question_type==="essay");
+let html=`<button class="secondary" onclick="loadResults()">رجوع للنتائج</button>
+<h3>مراجعة الإجابات المقالية</h3>`;
+if(!essay.length){box.innerHTML=html+"<p>لا توجد أسئلة مقالية في هذا الامتحان.</p>";return}
+for(const q of essay){
+html+=`<div class="exam-item">
+<strong>${escapeHtml(q.question_text)}</strong>
+<p>إجابة الطالب: ${escapeHtml(sub.answers?.[q.id]||"لم تتم الإجابة")}</p>
+<p>درجة السؤال القصوى: ${q.points}</p>
+<label>الدرجة التي يستحقها الطالب</label>
+<input type="number" min="0" max="${q.points}" id="grade_${q.id}" value="0">
+</div>`;
+}
+html+=`<button onclick="saveEssayGrade('${submissionId}','${examId}')">حفظ درجة المقالي</button>`;
+box.innerHTML=html;
+}
+
+async function saveEssayGrade(submissionId,examId){
+const {data:questions,error}=await db.from("questions").select("id,points,question_type").eq("exam_id",examId);
+if(error){alert("تعذر قراءة الأسئلة");return}
+let manualScore=0;
+for(const q of (questions||[]).filter(q=>q.question_type==="essay")){
+const value=Number(el("grade_"+q.id)?.value);
+if(!Number.isFinite(value)||value<0||value>q.points){
+alert("راجع درجات الأسئلة المقالية.");return;
+}
+manualScore+=value;
+}
+const {error:gradeError}=await db.rpc("review_submission",{
+p_submission_id:submissionId,p_manual_score:manualScore
+});
+if(gradeError){alert("تعذر حفظ التصحيح: "+gradeError.message);return}
+alert("تم حفظ درجة المقالي.");
+loadResults();
+}
+
+(async function restoreSession(){
+const {data}=await db.auth.getSession();
+if(data.session){
+const {data:role}=await db.from("user_roles").select("role")
+.eq("user_id",data.session.user.id).maybeSingle();
+if(role?.role==="admin"){
+adminUser=data.session.user;
+show("admin");
+loadAdminExams();
+}
+}
+})();
 </script>
 </body>
 </html>
