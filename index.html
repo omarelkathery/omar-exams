@@ -4,87 +4,232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mr Omar Elkathery | Exams</title>
+
+  <title>MR OMAR ELKATHERY | منصة الدراسات والتاريخ</title>
+
   <style>
-    * { box-sizing: border-box; }
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #101827;
-      color: white;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
+      font-family: 'Cairo', Tahoma, sans-serif;
+      color: #f5f1e9;
+      background:
+        radial-gradient(ellipse at 50% 20%, #24334a 0%, transparent 55%),
+        #101827;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
     }
-    .container {
+
+    .page {
       width: 100%;
-      max-width: 460px;
-      background: #1c293b;
-      padding: 32px 24px;
-      border-radius: 20px;
+      max-width: 680px;
       text-align: center;
-      border: 1px solid #35445a;
+      padding: 48px 28px;
+      border: 1px solid rgba(214,173,99,.25);
+      border-radius: 24px;
+      background: rgba(28,41,59,.78);
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
     }
-    .brand { color: #d6ad63; font-size: 14px; }
-    h1 { font-size: 27px; margin: 16px 0 8px; }
-    p { color: #b9c5d5; line-height: 1.8; }
+
+    .brand {
+      direction: ltr;
+      color: #dfbd7e;
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 7vw, 48px);
+      font-weight: 400;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+    }
+
+    .brand-line {
+      width: 65px;
+      height: 1px;
+      background: #d6ad63;
+      margin: 18px auto;
+    }
+
+    h1 {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 600;
+      margin: 12px 0;
+    }
+
+    .english {
+      direction: ltr;
+      color: #d6ad63;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-top: 8px;
+    }
+
+    .description {
+      color: #bac5d3;
+      font-size: 15px;
+      line-height: 2;
+      margin: 22px auto;
+      max-width: 450px;
+    }
+
+    .subjects {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .subject {
+      border: 1px solid rgba(214,173,99,.3);
+      color: #e4c58e;
+      border-radius: 30px;
+      padding: 7px 18px;
+      font-size: 13px;
+    }
+
+    .form-area {
+      margin: 32px auto 0;
+      max-width: 420px;
+      text-align: right;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #e8d7b7;
+      font-size: 14px;
+    }
+
     input {
       width: 100%;
       padding: 15px;
-      margin: 18px 0;
       border: 1px solid #45546b;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #101827;
       color: white;
-      font-size: 16px;
-      text-align: right;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
     }
+
+    input:focus {
+      border-color: #d6ad63;
+    }
+
     button {
       width: 100%;
-      padding: 15px;
+      margin-top: 14px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
       background: #d6ad63;
       color: #101827;
-      border: 0;
-      border-radius: 10px;
-      font-size: 17px;
-      font-weight: bold;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
+      transition: .2s;
     }
-    .<footer>
-  جميع الحقوق محفوظة © MR OMAR ELKATHERY
-</footer>
-  <footer {
-  color: #8491a4;
-  font-size: 11px;
-  margin-top: 35px;
-}>
+
+    button:hover {
+      background: #e8c987;
+      transform: translateY(-2px);
+    }
+
+    #message {
+      color: #e8c987;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 15px;
+      min-height: 25px;
+    }
+
+    footer {
+      color: #8491a4;
+      font-size: 11px;
+      margin-top: 35px;
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 38px 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <main class="container">
+
+  <main class="page">
+
     <div class="brand">MR OMAR ELKATHERY</div>
-    <h1>منصة الامتحانات الإلكترونية</h1>
-    <p>أهلاً بيك! اكتب اسمك للبدء في الامتحان.</p>
 
-    <input id="studentName" type="text"
-      placeholder="اكتب اسمك بالكامل">
+    <div class="brand-line"></div>
 
-    <button onclick="startExam()">ابدأ الامتحان</button>
+    <h1>منصة الدراسات والتاريخ</h1>
 
-    <p class="footer">جميع الحقوق محفوظة © Mr Omar Elkathery</p>
+    <div class="english">
+      SOCIAL STUDIES & HISTORY
+    </div>
+
+    <p class="description">
+      رحلتك لفهم الماضي واكتشاف العالم تبدأ من هنا.
+      اختبر معلوماتك، وطوّر مهاراتك، واكتشف أسرار التاريخ والجغرافيا.
+    </p>
+
+    <div class="subjects">
+      <span class="subject">التاريخ</span>
+      <span class="subject">الجغرافيا</span>
+      <span class="subject">الحضارة</span>
+    </div>
+
+    <div class="form-area">
+
+      <label for="studentName">اسم الطالب بالكامل</label>
+
+      <input
+        id="studentName"
+        type="text"
+        placeholder="اكتب اسمك هنا"
+        autocomplete="name"
+      >
+
+      <button onclick="startExam()">
+        الدخول إلى المنصة
+      </button>
+
+      <div id="message"></div>
+
+    </div>
+
+    <footer>
+      جميع الحقوق محفوظة © MR OMAR ELKATHERY
+    </footer>
+
   </main>
 
   <script>
     function startExam() {
       const name = document.getElementById("studentName").value.trim();
+      const message = document.getElementById("message");
 
       if (!name) {
-        alert("من فضلك اكتب اسمك أولاً");
+        message.textContent = "من فضلك اكتب اسمك بالكامل أولاً.";
         return;
       }
 
-      alert("أهلاً يا " + name + "، المنصة قيد التجهيز.");
+      message.textContent =
+        "أهلاً بك يا " + name + " — سيتم تفعيل قائمة الامتحانات بعد ربط النظام.";
     }
   </script>
+
 </body>
 </html>
