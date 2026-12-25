@@ -7,12 +7,12 @@
 
   <title>MR OMAR ELKATHERY | منصة الدراسات والتاريخ</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -120,9 +120,7 @@
       outline: none;
     }
 
-    input:focus {
-      border-color: #d6ad63;
-    }
+    input:focus { border-color: #d6ad63; }
 
     button {
       width: 100%;
@@ -144,12 +142,45 @@
       transform: translateY(-2px);
     }
 
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
     #message {
       color: #e8c987;
       text-align: center;
       font-size: 13px;
+      line-height: 1.8;
       margin-top: 15px;
       min-height: 25px;
+    }
+
+    .exam-list {
+      margin-top: 25px;
+      text-align: right;
+    }
+
+    .exam-card {
+      background: #101827;
+      border: 1px solid rgba(214,173,99,.3);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .exam-card h3 {
+      color: #e8c987;
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .exam-card p {
+      color: #bac5d3;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 5px 0;
     }
 
     footer {
@@ -159,9 +190,7 @@
     }
 
     @media (max-width: 480px) {
-      .page {
-        padding: 38px 20px;
-      }
+      .page { padding: 38px 20px; }
     }
   </style>
 </head>
@@ -202,11 +231,13 @@
         autocomplete="name"
       >
 
-      <button onclick="startExam()">
-        الدخول إلى المنصة
+      <button id="startButton" onclick="startExam()">
+        عرض الامتحانات
       </button>
 
       <div id="message"></div>
+
+      <div id="examList" class="exam-list"></div>
 
     </div>
 
@@ -217,17 +248,80 @@
   </main>
 
   <script>
-    function startExam() {
+    const SUPABASE_URL =
+      "https://dojfpnxtsgwyvohbelvs.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Z6Hxr7lh-WxT2-1wBY3dbg_9I9KhO28";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function startExam() {
       const name = document.getElementById("studentName").value.trim();
       const message = document.getElementById("message");
+      const examList = document.getElementById("examList");
+      const button = document.getElementById("startButton");
+
+      examList.innerHTML = "";
 
       if (!name) {
         message.textContent = "من فضلك اكتب اسمك بالكامل أولاً.";
         return;
       }
 
-      message.textContent =
-        "أهلاً بك يا " + name + " — سيتم تفعيل قائمة الامتحانات بعد ربط النظام.";
+      button.disabled = true;
+      message.textContent = "جاري تحميل الامتحانات...";
+
+      try {
+        const { data, error } = await supabaseClient
+          .from("exams")
+          .select("id, title, description, duration_minutes")
+          .eq("is_published", true)
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          message.textContent =
+            "أهلاً بك يا " + name + "، لا توجد امتحانات منشورة حاليًا.";
+          return;
+        }
+
+        message.textContent =
+          "أهلاً بك يا " + name + "، الامتحانات المتاحة:";
+
+        data.forEach(function(exam) {
+          const card = document.createElement("div");
+          card.className = "exam-card";
+
+          const title = document.createElement("h3");
+          title.textContent = exam.title;
+
+          const description = document.createElement("p");
+          description.textContent =
+            exam.description || "لا يوجد وصف لهذا الامتحان.";
+
+          const duration = document.createElement("p");
+          duration.textContent =
+            "مدة الامتحان: " + exam.duration_minutes + " دقيقة";
+
+          card.appendChild(title);
+          card.appendChild(description);
+          card.appendChild(duration);
+
+          examList.appendChild(card);
+        });
+
+      } catch (error) {
+        console.error("Supabase error:", error);
+        message.textContent =
+          "تعذر تحميل الامتحانات. تأكد من الاتصال بقاعدة البيانات وإعدادات الصلاحيات.";
+      } finally {
+        button.disabled = false;
+      }
     }
   </script>
 
